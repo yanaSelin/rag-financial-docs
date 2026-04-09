@@ -1,0 +1,26 @@
+# Credentials — never commit
+.env
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# IDE
+.DS_Store
+.idea/
+
+# Data — large files and generated artifacts, not committed
+data/pdfs/
+data/*.db
+data/chroma/
+data/versions.json
+
+# Results — generated artifacts
+results/
+logs/
