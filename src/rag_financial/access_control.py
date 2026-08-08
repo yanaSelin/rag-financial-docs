@@ -4,7 +4,7 @@ Roles are checked at retrieval time (pre-filter in VectorStore), so no
 unauthorized content ever reaches the LLM.
 """
 
-from domain import ROLE_COMPANIES
+from .domain import ROLE_COMPANIES
 
 
 def allowed_companies(role: str) -> list[str]:

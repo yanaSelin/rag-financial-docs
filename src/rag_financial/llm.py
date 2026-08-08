@@ -15,9 +15,9 @@ import os
 from langchain_core.messages import HumanMessage
 from langchain_openai import AzureChatOpenAI, AzureOpenAIEmbeddings
 
-from domain import AVAILABLE_YEARS, COMPANIES
-from models import StructuredQuery
-from prompts import STRUCTURED_QUERY_PROMPT
+from .domain import AVAILABLE_YEARS, COMPANIES
+from .models import StructuredQuery
+from .prompts import STRUCTURED_QUERY_PROMPT
 
 logger = logging.getLogger(__name__)
 
@@ -36,10 +36,10 @@ class LLMClient:
     All credentials are read from environment variables at construction time.
     """
 
-    def __init__(self) -> None:
+    def __init__(self, chat: AzureChatOpenAI | None = None) -> None:
         api_version = os.environ.get("AZURE_OPENAI_API_VERSION", "2024-08-01-preview")
 
-        self._chat = AzureChatOpenAI(
+        self._chat = chat or AzureChatOpenAI(
             azure_endpoint=os.environ["AZURE_OPENAI_ENDPOINT"],
             api_key=os.environ["AZURE_OPENAI_API_KEY"],
             azure_deployment=os.environ["AZURE_OPENAI_DEPLOYMENT"],

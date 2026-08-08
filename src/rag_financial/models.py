@@ -2,7 +2,7 @@
 
 from pydantic import BaseModel, Field
 
-from domain import COMPANIES
+from .domain import COMPANIES
 
 _COMPANY_TOKENS_DESC = ", ".join(f"'{c}'" for c in COMPANIES)
 

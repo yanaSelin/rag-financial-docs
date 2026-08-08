@@ -5,7 +5,7 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 
-from models import ChartData
+from .models import ChartData
 
 logger = logging.getLogger(__name__)
 

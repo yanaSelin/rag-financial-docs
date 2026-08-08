@@ -11,7 +11,7 @@ from pathlib import Path
 from langchain_chroma import Chroma
 from langchain_core.documents import Document
 
-from llm import LLMClient
+from .llm import LLMClient
 
 logger = logging.getLogger(__name__)
 

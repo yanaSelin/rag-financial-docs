@@ -10,11 +10,11 @@ from typing import TYPE_CHECKING
 
 from langchain_core.messages import HumanMessage
 
-from models import TocClassification
-from prompts import TABLE_SUMMARY_PROMPT, TOC_CLASSIFY_PROMPT, VISION_DESCRIBE_IMAGE
+from .models import TocClassification
+from .prompts import TABLE_SUMMARY_PROMPT, TOC_CLASSIFY_PROMPT, VISION_DESCRIBE_IMAGE
 
 if TYPE_CHECKING:
-    from llm import LLMClient
+    from .llm import LLMClient
 
 logger = logging.getLogger(__name__)
 

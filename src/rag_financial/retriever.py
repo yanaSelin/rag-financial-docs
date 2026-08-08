@@ -11,11 +11,11 @@ from typing import TYPE_CHECKING
 from langchain_community.retrievers import BM25Retriever
 from langchain_core.documents import Document
 
-from access_control import allowed_companies
-from vector_store import VectorStore
+from .access_control import allowed_companies
+from .vector_store import VectorStore
 
 if TYPE_CHECKING:
-    from llm import LLMClient
+    from .llm import LLMClient
 
 logger = logging.getLogger(__name__)
 

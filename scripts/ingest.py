@@ -23,12 +23,11 @@ from dotenv import load_dotenv
 
 # Allow running from project root: python scripts/ingest.py
 sys.path.insert(0, str(Path(__file__).parent.parent))
-sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
-from ingestion_service import IngestionLLMService
-from ingestor import Ingestor
-from llm import LLMClient
-from vector_store import VectorStore
+from rag_financial.ingestion_service import IngestionLLMService
+from rag_financial.ingestor import Ingestor
+from rag_financial.llm import LLMClient
+from rag_financial.vector_store import VectorStore
 
 load_dotenv()
 logger = logging.getLogger(__name__)

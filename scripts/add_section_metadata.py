@@ -16,15 +16,15 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
+sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from dotenv import load_dotenv
 
 load_dotenv()
 
-from llm import LLMClient
-from toc_parser import SECTION_OTHER, parse_toc
-from vector_store import VectorStore
+from rag_financial.llm import LLMClient
+from rag_financial.toc_parser import SECTION_OTHER, parse_toc
+from rag_financial.vector_store import VectorStore
 
 logger = logging.getLogger(__name__)
 

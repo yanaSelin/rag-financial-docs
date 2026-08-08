@@ -10,10 +10,10 @@ from dataclasses import dataclass
 from langchain_core.documents import Document
 from langchain_core.prompts import ChatPromptTemplate
 
-from llm import LLMClient
-from models import RAGResponse
-from prompts import RAG_PROMPT, SYSTEM_PROMPT
-from retriever import Retriever
+from .llm import LLMClient
+from .models import RAGResponse
+from .prompts import RAG_PROMPT, SYSTEM_PROMPT
+from .retriever import Retriever
 
 logger = logging.getLogger(__name__)
 

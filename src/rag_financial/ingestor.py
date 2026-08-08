@@ -12,10 +12,10 @@ import fitz  # PyMuPDF
 from langchain_core.documents import Document
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-from domain import COMPANIES, CompanyMeta
-from ingestion_service import IngestionLLMService
-from toc_parser import SECTION_OTHER, parse_toc_llm
-from vector_store import VectorStore
+from .domain import COMPANIES, CompanyMeta
+from .ingestion_service import IngestionLLMService
+from .toc_parser import SECTION_OTHER, parse_toc_llm
+from .vector_store import VectorStore
 
 logger = logging.getLogger(__name__)
 

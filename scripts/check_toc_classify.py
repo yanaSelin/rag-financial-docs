@@ -14,7 +14,6 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
-sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
 from dotenv import load_dotenv
 load_dotenv()
@@ -22,9 +21,9 @@ load_dotenv()
 logging.basicConfig(level=logging.WARNING, format="%(levelname)s: %(message)s")
 
 import fitz
-from ingestion_service import IngestionLLMService
-from llm import LLMClient
-from toc_parser import _extract_raw_toc, parse_toc_llm
+from rag_financial.ingestion_service import IngestionLLMService
+from rag_financial.llm import LLMClient
+from rag_financial.toc_parser import _extract_raw_toc, parse_toc_llm
 
 
 def main() -> None:
