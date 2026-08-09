@@ -53,24 +53,26 @@ def create_rag_tool(
     llm: AzureChatOpenAI,
     chroma_path: str = "data/chroma",
     role: str = "admin",
+    embedding_deployment: str | None = None,
 ) -> BaseTool:
     """Return a LangChain @tool that answers questions from indexed financial documents.
 
     The returned tool is ready to be passed into a LangGraph agent's tool list.
-    Embeddings are built from AZURE_OPENAI_EMBEDDING_DEPLOYMENT env var.
 
     Args:
-        llm: AzureChatOpenAI instance for RAG chain generation.
+        llm: AzureChatOpenAI instance for RAG chain generation (chat deployment).
         chroma_path: Path to the ChromaDB persistence directory (must be
             pre-populated via index_documents or the ingest script).
         role: Access control role for document filtering. Use "admin" for
             unrestricted access. See rag_financial.domain.ROLE_COMPANIES
             for available roles.
+        embedding_deployment: Azure deployment name for embeddings. If None,
+            falls back to AZURE_OPENAI_EMBEDDING_DEPLOYMENT env var.
 
     Returns:
         A LangChain tool callable with signature (question: str) -> str.
     """
-    llm_client = LLMClient(chat=llm)
+    llm_client = LLMClient(chat=llm, embedding_deployment=embedding_deployment)
     store = VectorStore(llm=llm_client, chroma_path=chroma_path)
     retriever = Retriever(store=store, llm=llm_client)
     chain = RAGChain(llm=llm_client, retriever=retriever)
@@ -79,8 +81,9 @@ def create_rag_tool(
     def search_financial_documents(question: str) -> str:
         """Search indexed annual reports for company financial information.
 
-        Use this tool for questions about revenue, earnings, expenses, risk factors,
-        and other content from 10-K filings. Do NOT use for real-time data.
+        Covers 10-K filings for 3M, Coca-Cola, PepsiCo, Verizon, and Corning
+        for fiscal years 2021 and 2022 only. Do NOT use for other companies,
+        other years, or real-time financial data.
         """
         result = chain.run(question=question, role=role)
         return result.response.answer

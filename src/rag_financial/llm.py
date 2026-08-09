@@ -36,7 +36,11 @@ class LLMClient:
     All credentials are read from environment variables at construction time.
     """
 
-    def __init__(self, chat: AzureChatOpenAI | None = None) -> None:
+    def __init__(
+        self,
+        chat: AzureChatOpenAI | None = None,
+        embedding_deployment: str | None = None,
+    ) -> None:
         api_version = os.environ.get("AZURE_OPENAI_API_VERSION", "2024-08-01-preview")
 
         self._chat = chat or AzureChatOpenAI(
@@ -49,7 +53,7 @@ class LLMClient:
         self._embeddings = AzureOpenAIEmbeddings(
             azure_endpoint=os.environ["AZURE_OPENAI_ENDPOINT"],
             api_key=os.environ["AZURE_OPENAI_API_KEY"],
-            azure_deployment=os.environ["AZURE_OPENAI_EMBEDDING_DEPLOYMENT"],
+            azure_deployment=embedding_deployment or os.environ["AZURE_OPENAI_EMBEDDING_DEPLOYMENT"],
             api_version=api_version,
             chunk_size=_EMBEDDING_CHUNK_SIZE,
         )
