@@ -62,12 +62,13 @@ class Retriever:
         company: str | None = None,
         year: str | None = None,
         sections: list[str] | None = None,
-    ) -> BM25Retriever:
+    ) -> BM25Retriever | None:
         """Return a cached BM25Retriever for the given company set and optional filters.
 
         Loads all active chunks for the companies (optionally narrowed to one
         company/year/section set) and builds a BM25 index. Cached by
         (companies, company, year, sections) — rebuilds only when those change.
+        Returns None when no documents match (avoids ZeroDivisionError from empty BM25).
         """
         sections_key = frozenset(sections) if sections else None
         key = (frozenset(companies), company, year, sections_key)
@@ -77,9 +78,11 @@ class Retriever:
                 section_set = set(sections)
                 docs = [d for d in docs if d.metadata.get("section") in section_set]
             if not docs:
-                return BM25Retriever.from_documents(
-                    [Document(page_content="")], k=self._top_k
+                logger.debug(
+                    "BM25: no docs for companies=%s company=%s year=%s sections=%s — skipping BM25 leg",
+                    companies, company, year, sections,
                 )
+                return None
             bm25 = BM25Retriever.from_documents(docs, k=self._top_k)
             self._bm25_cache[key] = bm25
             logger.debug(
@@ -139,7 +142,7 @@ class Retriever:
 
         # Run each leg independently: BM25 on original question (exact terms),
         # semantic on HyDE query (conceptual match). Merge via RRF.
-        bm25_docs = bm25_retriever.invoke(question)
+        bm25_docs = bm25_retriever.invoke(question) if bm25_retriever is not None else []
         semantic_docs = semantic_retriever.invoke(semantic_query)
         docs = self._rrf_merge(bm25_docs, semantic_docs, preferred_sections)
 

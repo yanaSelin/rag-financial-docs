@@ -15,7 +15,7 @@ import logging
 import re
 from pathlib import Path
 
-import fitz  # PyMuPDF
+import pymupdf as fitz  # PyMuPDF
 
 logger = logging.getLogger(__name__)
 

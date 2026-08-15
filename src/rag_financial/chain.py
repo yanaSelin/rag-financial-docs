@@ -87,5 +87,10 @@ class RAGChain:
             header = f"[{m.get('doc_id', '?')} | page {m.get('page', '?')} | {m.get('content_type', 'text')}]"
             # For table chunks: pass original markdown (not topical summary) so LLM has actual figures.
             content = m.get("raw_table") or doc.page_content
+            # Sanitize lone surrogate chars that PyMuPDF/fitz produces when PDF bytes
+            # are decoded with surrogateescape. Pydantic v2 serializes with ensure_ascii=False,
+            # so surrogates reach the JSON encoder and cause UnicodeEncodeError at the API call.
+            if isinstance(content, str):
+                content = content.encode("utf-8", errors="replace").decode("utf-8")
             parts.append(f"{header}\n{content}")
         return "\n\n---\n\n".join(parts)

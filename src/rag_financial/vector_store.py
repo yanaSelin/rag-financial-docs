@@ -42,9 +42,15 @@ class VectorStore:
         llm: LLMClient,
         chroma_path: str = CHROMA_PATH,
         collection_name: str = COLLECTION_NAME,
-        versions_path: str = VERSIONS_PATH,
+        versions_path: str | None = None,
     ) -> None:
-        self._versions_path = Path(versions_path)
+        # versions.json lives next to the chroma directory; derive path from chroma_path
+        # so that callers using a non-default chroma_path (e.g. hw-05 pointing at hw-02's
+        # data directory) pick up the correct versions file automatically.
+        self._versions_path = (
+            Path(versions_path) if versions_path is not None
+            else Path(chroma_path).parent / "versions.json"
+        )
         self._versions_cache: dict[str, str] | None = None
         self._store = Chroma(
             collection_name=collection_name,
